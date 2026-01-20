@@ -1,0 +1,830 @@
+:root{
+    --LightBlue:rgb(124, 136, 175);
+    --MediumBlue:rgb(71, 93, 187);
+    --DarkBlue: rgb(41, 52, 204);
+    --colorWhite:rgb(255, 255, 255);
+    --colorBlack:rgb(0,0,0);
+    --color-secondary-light:#ffb900;
+    --color-secondary-dark:#ff7730;
+
+    --color-terciary-light:#2998ff;
+    --color-terciary-dark:#5643fa;
+    --phone:37.5em;
+    --tab-port:56.25em;
+    --tab-lan:75em;
+    --big-desktop:112.5em;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+
+}
+html{
+    font-size:62.5% /* 10px=1rem 16px=100% 10px=62,5%*/
+}
+
+/*orden en que se deben poner las media query
+Base+typography>general layout + grid > page layout>component*/
+
+@media(max-width:75em){  /*tab-lan ancho<1200*/
+    html{
+        font-size:56.25%;
+
+    }
+    p#pepe{
+        background-color: green;
+    }
+    
+}
+@media(max-width:56.25em){   /*tab-port ancho<900*/
+    html{
+        font-size:50%;
+    }
+}
+
+@media(max-width:37.5em){ /*phone ancho<600px*/
+    html{
+        font-size:30%;
+    }
+}
+@media(min-width:112.5em){   /*big-desktop ancho>1800px*/
+    html{
+        font-size:75%;
+    }
+}
+
+body{
+    font-family: "Lato", sans-serif;
+    font-weight: 400;
+    /*font-size: 16px;*/
+    line-height: 1.7;
+    color:#777;
+    
+    padding: 3rem;
+
+    
+
+}
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    body{
+        padding:0;
+    }
+}
+
+.header{
+    height: 95vh;
+    background-image:linear-gradient(to right bottom, rgba(124, 136, 175,0.8),rgba(71, 93, 187,0.8)),url(../img/IESELRincon.png);
+    background-size: cover;
+    clip-path: polygon(0 0,100% 0,100% 80vh,0 100%);
+    overflow:hidden;
+   
+}
+@media(max-width:37.5em){ /*phone ancho<600px*/
+    .header{
+        clip-path: polygon(0 0,100% 0,100% 85vh,0 100%);
+    }
+}
+
+.logo-box{
+    position: relative;
+    top:4rem;   
+ 
+    left:4rem;
+
+
+}
+.logo{height: 10rem;}
+
+.text-box{
+    position: absolute;
+    top:50%;
+    left:50%;
+    /* top y left es en ralación a la posición del padre. hay que traslador después porque lo que hace es poner el punto inicial en esa posición y lo queremos a mitad. quitar la traslación y poner background color para ver la diferencia y motivo de traslación*/
+    transform:translate(-50%,-50%);
+
+    text-align: center;
+    }
+
+.heading-primary{
+    color:#fff;
+    text-transform: uppercase;
+    margin-bottom: 6rem;
+}
+
+.heading-primary-main{
+    display:block;
+   font-size: 6rem;
+   font-weight: 400;
+   letter-spacing: 3.5rem;
+   animation-name: moveInLeft;
+   animation-duration: 3s;
+   
+   
+
+}
+@media(max-width:37.5em){   /*para teléfono disminuyo espaciado y letra*/
+    .heading-primary-main{
+        letter-spacing: 1rem;
+        font-size:5rem;
+        
+    }
+}
+
+@keyframes moveInLeft{
+
+    0%{
+        opacity:0;
+        transform:translateX(-10rem);
+    }
+    80%{
+        transform: translateX(2rem);
+    }
+    100%{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.heading-primary-sub{
+    display:block;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1.75rem;
+    animation-name:moveInRight;
+    animation-duration: 3s;
+    
+ }
+ @media(max-width:37.5em){ 
+    .heading-primary-sub{
+        letter-spacing: .5rem;
+        
+    }
+ }
+
+ @keyframes moveInRight{
+
+    0%{
+        opacity:0;
+        transform:translateX(10rem);
+    }
+    80%{
+        transform: translateX(-2rem);
+    }
+    100%{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.btn, .btn:link, .btn:visited{ 
+       text-transform: uppercase;
+    text-decoration: none;
+    padding:1.5rem 4rem;
+   display:inline-block;
+    border-radius:10rem;
+    transition:all .2s;
+    /*position: relative;*/
+    /* agregamos aquí font-size porque al haber puest en html 10px se queda muy pequeño y los fijamos aquí a 16px=1.6rem*/
+    font-size:1.6rem;
+    border:none;
+    cursor:pointer;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    transform:scale(1.2);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.2); 
+}
+.btn:hover::after{
+    transform:scale(1.5);
+    opacity:0;
+}
+.btn-white{
+    background-color: #fff;
+    color:#777;
+
+}
+.btn-blue{
+    background-color: var(--DarkBlue);
+    color:#fff;
+
+}
+.btn-animated{
+    animation-name: moveInBotton;
+    animation-duration: 2s;
+}
+@keyframes moveInBotton{
+    0%{
+        opacity:0;
+        transform:translateY(10rem);
+    }
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.section-about{
+    background-color: #f7f7f7;
+    padding:30rem 0;
+    margin-top: -10vh;  /*por el tema del poligono para que no se quede muy abajo*/
+    overflow: hidden;
+}
+@media(max-width:37.5em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .section-about{
+        padding:30rem 0;
+    }
+}
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .section-about{
+        padding:25rem 0;
+    }
+}
+
+.heading-secondary{
+    font-size:3.5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+   display:inline-block; /*para que el color solo afecte al texto*/
+    background-image: linear-gradient(to right,var(--DarkBlue),var(--LightBlue));
+    /* para que el gradiente afecte al texto y no al background;*/
+   -webkit-background-clip: text;
+   color:transparent;
+    letter-spacing: 2px;
+    transition: all .2s;
+    
+}
+@media(max-width:56.25em){   /*para tablet letra mas peque*/
+    .heading-secondary{
+       
+        font-size:3rem;
+        
+    }
+}
+@media(max-width:37.5em){   /*para teléfono disminuyo letra*/
+    .heading-secondary{
+       
+        font-size:2.5rem;
+        
+    }
+}
+
+
+.heading-secondary:hover{
+    transform: skewY(2deg) skewX(15deg) scale(1.1);
+    text-shadow: .5rem 1rem 2rem rgba(0,0,0,.2);
+}
+
+.heading-tertiary{
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+ }
+.row{
+    max-width: 114rem;
+   
+    margin:0 auto;
+    /*margin-bottom: 80px;*/ 
+    /*Como queremos que el ultimo elemento no tenga este margin, lo ponemos con el 
+    siguiente selector*/
+
+
+}
+.row:not(:last-child){
+    margin-bottom: 8rem;
+
+}
+@media(max-width:56.25em){
+    .row:not(:last-child){
+        margin-bottom: 6rem;
+    }
+    .row{
+        max-width: 50rem;
+    }
+}
+.row::after{
+    content:"";
+    display:table; 
+    clear:both;}
+    
+.col-1-of-2{
+    width: calc((100% - 6rem)/2);
+    
+    
+}
+.col-1-of-4{
+    width: calc((100% - 3 * 6rem)/4); /* 3 por el espacio entre columnas*/
+}
+[class^="col-"]{
+    float:left;
+}
+[class^="col-"]:not(:last-child){
+    margin-right:6rem;
+}
+
+@media(max-width:56.25em){   /*tab-port ancho<900*/
+    [class^="col-"]{
+        width: 100% !important;
+    }
+    [class^="col-"]:not(:last-child){
+        margin-right: 0;
+        margin-bottom: 6rem;
+    }
+}
+
+.paragraph{
+    font-size: 1.6rem;
+
+}
+
+.paragraph:not(:last-child){
+    margin-bottom:3rem;
+}
+
+.composition{
+    /* como las fotos tienen position relative, es relativa al antecesor que teng su position relative,
+    por esoponemos aquí la position:relative*/
+    position:relative;
+}
+.composition__photo:hover{
+    transform: scale(1.05);
+    box-shadow:0 2.5rem 4rem rgba(0,0,0,.5);
+    z-index:20;
+    outline:1.5rem solid rgba(14, 51, 218, 0.8);
+}
+.composition__photo{
+    width:50%;
+    box-shadow:0 1.5rem 4rem rgba(0,0,0,.4);
+    border-radius: 2px;
+    /*para colocarlas una encima de otra*/
+    position:absolute;
+    z-index:10;
+    transition: all .2s;
+    outline-offset:2rem;  /*para que el margen en verde puesto con el outline, 
+    esté separado un poco de la foto.*/
+}
+
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .composition__photo{
+        float:left;
+        position:relative;
+        width: 33.33%;
+        box-shadow:0 1.5rem 3rem rgba(0,0,0,.2);
+    }
+    
+  
+    
+    
+}
+.composition__photo--p1{
+    left:0;
+    top:-2rem;
+}
+@media(max-width:56.25em){
+    .composition__photo--p1{
+        top:0;
+        transform:scale(1.2);
+    }
+}
+
+.composition__photo--p2{
+   right:0;
+   top:2rem;
+
+}
+@media(max-width:56.25em){
+    .composition__photo--p2{
+        top:-1rem;
+        transform:scale(1.3);
+        z-index:100;
+    }
+}
+
+.composition__photo--p3{
+    left:20%;
+    top:10rem;
+}
+@media(max-width:56.25em){
+    .composition__photo--p3{
+        top:1rem;
+        left:0;
+        transform:scale(1.1);
+    }
+}
+
+.btn-text:link,.btn:link, .btn-text:visited{
+    font-size: 1.6rem;
+    color:var(--DarkBlue);;
+    display:inline-block;
+    text-decoration: none;
+    border-bottom: 1px solid var(--DarkBlue);
+    padding: 3px;
+    transition: all .2s;
+
+
+}
+
+.btn-text:hover{
+    background-color: var(--DarkBlue);
+    color:white;
+    box-shadow:0 1rem 2rem rgba(0,0,0,.15);
+    transform: translateY(-2px);
+}
+
+.btn-text:active{
+    box-shadow:0 .5rem 1rem rgba(0,0,0,.15);
+    transform: translateY(0);
+}
+
+
+/*FEATURES*/
+.section-features
+{
+    padding: 20rem 0;
+    background-image:linear-gradient(to right bottom, rgba(71, 93, 187,0.8), rgba(41, 52, 204,0.8)), url(../img/fachada.jpg);
+    background-size: cover;
+    transform:skewY(-7deg);
+    margin-top:-10rem;
+}
+
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .section-features{
+        padding:10rem 0;;
+    }
+}
+.feature-box{
+    background-color: rgba(255,255,255,.8);
+    font-size:1.5rem;
+    padding: 2.5rem;
+    text-align:center;
+    border-radius:3px;
+    box-shadow:0 1.5rem 4rem rgba(0,0,0,.15);
+    /*transition:all .3s;*/
+}
+/* cualquier hijo directo de section-features, es para que no se turezan tambien las cuatro columnas*/
+@media(max-width:56.25em){
+    .feature-box{padding:2rem;}
+}
+.section-features>*{
+    transform:skewY(7deg);
+
+}
+.feature-box__icon{
+    font-size:6rem;
+    margin-bottom:.5rem;
+    display:inline-block; /*para que el color solo afecte al texto*/
+    background-image: linear-gradient(to right,var(--LightBlue),var(--DarkBlue));
+    /* para que el gradiente afecte al texto y no al background;*/
+    -webkit-background-clip: text;
+    color:transparent;
+}
+
+@media(max-width:56.25em){ 
+    .feature-box__icon{margin-bottom: 0;}
+}
+.feature-box:hover{
+    transform:translateY(-1.5rem);
+
+}
+
+.section-tours{
+    background-color: #f7f7f7;
+    padding:25rem 0 10rem 0;
+    margin-top:-10rem; 
+}
+
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .section-tours{
+        padding:20rem 0 5rem 0;
+    }
+}
+.card{
+    perspective:150rem;
+    -moz-perspective: 150rem;
+    position:relative;
+    height: 40rem;
+}
+
+
+.card-side{
+
+    height: 40rem;
+    
+    
+    transition:all .8s ease;
+    position:absolute;
+    top:0;
+    left:0;
+    width: 100%;
+    backface-visibility: hidden; /*para esconder el back*/
+    border-radius:3px;
+
+    box-shadow:0 1.5rem 4rem rgba(0,0,0,.15);
+    overflow: hidden;
+
+    background-color:white;
+   color:black;
+}
+
+.card-picture{
+    background-size: cover;
+    height: 18rem;
+    background-blend-mode: screen;
+    -webkit-clip-path:polygon(0 0, 100% 0,100% 85%,0 100%);
+    clip-path:polygon(0 0, 100% 0,100% 85%,0 100%);
+}
+.card-picture-1{
+    background-image: linear-gradient(to right bottom,var(--color-secondary-light),var(--color-secondary-dark)), url(../img/placa.jpg);
+    
+}
+.card-picture-2{
+    background-image:linear-gradient(to right bottom ,
+    rgba(41, 52, 204, 0.849), rgba(124, 136, 175, 0.849)), url(../img/cable.jpg);
+}
+.card-picture-3{
+    background-image: linear-gradient(to right bottom ,
+    rgba(24, 160, 81, 0.849), rgba(155, 231, 146, 0.849)),url(../img/programa.jpg);
+}
+.card-picture-4{
+    background-image: linear-gradient(to right bottom ,
+    rgba(199, 41, 204, 0.849), rgba(240, 175, 224, 0.849)),url(../img/multiplataforma.jpg);
+}
+
+.card-heading{
+    font-size:2rem;
+    font-weight:300;
+    text-transform:uppercase;
+    text-align: right;
+    color:var(--colorWhite);
+    position:absolute;
+    top:8rem;
+   right: 8rem;
+    width: 60%;
+
+}
+
+
+
+
+.card-heading-span-1{
+    background-image: linear-gradient(to right bottom ,
+    rgba(255, 187, 0, 0.849), rgba(255, 120, 48, 0.849));
+}
+
+.card-heading-span-2{
+    background-image: linear-gradient(to right bottom ,
+    rgba(41, 52, 204, 0.849), rgba(124, 136, 175, 0.849));
+}
+.card-heading-span-3{
+    background-image: linear-gradient(to right bottom ,
+     rgba(24, 160, 81, 0.849), rgba(155, 231, 146, 0.849));
+}
+.card-heading-span-4{
+    background-image: linear-gradient(to right bottom ,
+    rgba(199, 41, 204, 0.849), rgba(240, 175, 224, 0.849));
+}
+
+
+.card-details ul{
+    list-style: none;
+    width: 90%;
+    margin:0 auto;
+}
+.card-details ul li{
+    text-align: center;
+    font-size: 1.5rem;
+    padding:1rem;
+    
+}
+.card-details ul li:not(:last-child){
+    border-bottom: 1px solid #eee;
+}
+
+
+.section-stories{
+    padding:15rem 0;
+   
+    position:relative;
+
+}
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .section-stories{
+        padding:10rem 0;
+    }
+}
+.story{
+    width:90%;
+    margin:0 0 10rem 0;
+    box-shadow: 0 3rem 6rem rgba(0,0,0,.1);
+    background-color:rgba(255,255,255,.6);
+    border-radius:3px;
+    padding:6rem;
+    padding-left:9rem;
+    font-size: 1.6rem;
+    transform:skewX(-12deg);
+}
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .story{
+        width: 100%;
+        padding:4rem;
+        padding-left:7rem;
+
+    }
+}
+@media(max-width:37.5em){ 
+.story{transform:skewX(0)};
+}
+
+.story-shape{
+    width:15rem;
+    height:15rem;
+    background-color: orange;
+    float:left;
+    shape-outside: circle(50% at 50% 50%);
+    -webkit-shape-outside: circle(50% at 50% 50%); /* esta la forma de outside para que el texto flote en forma de circulo*/
+    clip-path: circle(50% at 50% 50%); /*forma de la imagen*/
+    transform:translateX(-3rem) skewX(12deg);
+    position:relative;
+}
+
+@media(max-width:37.5em){ 
+    .story-shape{
+        transform:translateX(-3rem) skewX(0);}
+    }
+.story-img{
+    height: 100%;
+    transform:translateX(-4rem) scale(1.4);
+    backface-visibility: hidden;
+    transition: all .5s;
+    
+}
+.story-text{
+    transform:skewX(12deg);  /* para que el sesgado no le afecte al texto ni a la imagen*/
+}
+@media(max-width:37.5em){ 
+    .story-text{    transform:skewX(0);}
+
+}
+
+.story-caption{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, 20%);
+    color:var(--colorWhite);
+    text-align: center;
+    opacity:0;
+    transition: all .5s;
+    backface-visibility: hidden;
+
+
+
+}
+.story:hover .story-caption{
+    opacity:1;
+    transform: translate(-50%, -50%);
+
+}
+.story:hover .story_img{
+    transform:translateX(-4rem) scale(1);
+ 
+}
+.bg-video{
+    position:absolute;
+    top:0;
+    left:0;
+    height: 100%;
+    width: 100%;
+    z-index:-1;
+    opacity:.15;
+    overflow:hidden;
+}
+.bg-video-content{
+    height: 100%;
+    width: 100%;
+    object-fit:cover;  /*fill su padre entero como el background-image:cover*/ 
+
+}
+
+.section-book{
+    padding: 15rem 0;
+    background-image: linear-gradient(to right bottom,  rgba(41, 52, 204, 0.849), rgba(124, 136, 175, 0.849));
+}
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .section-book{
+        padding:10rem 0;
+    }
+}
+.book{
+    background-image: linear-gradient(105deg,
+    rgba(255,255,255,0.9) 0%,
+    rgba(255,255,255,0.9) 50%, 
+    transparent 50%),
+     url(../img/disco.jpg);
+
+    background-size: cover;
+    height: 50rem;
+    border-radius: 3px;
+    box-shadow: 0 1.5rem 4rem gba(41, 52, 204, 0.849);
+}
+.book-form{
+    width: 50%;
+    padding:6rem;
+}
+
+
+.form{
+
+}
+.form-group:not(:last-child){
+    margin-bottom: 2rem;
+}
+
+.form-input{
+    font-size:1.5rem;
+    font-family:inherit;
+    color:inherit;
+    padding:1.5rem 2rem;
+    border-radius: 2px;
+    background-color: rgba(255,255,255,0.5);
+   border:none;
+    border-bottom:3px solid transparent;
+    width: 90%;
+    display:block;
+}
+.form-input:focus{
+    outline:none;
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.1);
+    border-bottom:3px solid rgba(41, 52, 204, 0.849);
+}
+
+.form::-webkit-input-placeholder{
+    color:#999;
+}
+
+.form-label{
+    font-size:1.2rem;
+    font-weight: 700;
+    margin-left:2rem;
+    margin-top:.7rem;
+    display:block;
+    transition: all .3s;
+
+}
+.form-input:placeholder-shown + .form-label{
+opacity:0;
+visibility:hidden;
+transform:translateY(-4rem);
+
+}
+.form-radio-input{
+    display:none;
+}
+.form-radio-group{
+    width: 49%;
+    display:inline-block;
+
+}
+.form-radio-label{
+    font-size:1.5rem;
+    position:relative;
+    cursor: pointer;
+    padding-left:4.5rem;
+}
+.form-radio-button{
+    height: 3rem;
+    width: 3rem;
+    border:5px solid var(--DarkBlue);
+    border-radius: 50%;
+    display:inline-block;
+    position:absolute;
+    left:0;
+    top:-.4rem;
+   
+}
+.form-radio-button::after{
+content:"";
+display:block;
+height: 1.3rem;
+width: 1.3rem;
+border-radius:50%;
+position: absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background-color: var(--DarkBlue);
+opacity:0;
+transition:opacity .2s;
+}
+.form-radio-input:checked ~ .form-radio-label .form-radio-button::after{
+opacity:1;
+}
+.u-center-text{text-align:center}
+.u-margin-bottom-small{margin-bottom: 2rem !important;}
+.u-margin-bottom-medium{margin-bottom: 4rem !important;}
+.u-margin-bottom-big{margin-bottom: 8rem !important;}
+
+@media(max-width:56.25em){   /*tab-port ancho<900* a partir de una tablet, quitamos los padding*/
+    .u-margin-bottom-big{margin-bottom: 5rem !important;}
+    .u-margin-bottom-medium{margin-bottom: 3rem !important;}
+}
